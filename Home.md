@@ -7,6 +7,7 @@
 	* [GameRunner](#GameRunner)
 	* [Scene](#Scene)
 	* [Entity](#Entity)
+	* [Vector2d](#Vector2d)
 	
 	
 <a name="GameRunner"></a>
@@ -38,6 +39,7 @@
 	* [.state](#GameRunner+state) : <code>Number</code>
 	* [.firstFrame](#GameRunner+firstFrame) : <code>Boolean</code>
 	* [.controls](#GameRunner+controls) : <code>ZICA.GameRunner.Controls</code>
+	* [.camera](#GameRunner+controls) : <code>ZICA.Camera</code>
 	* [.canvas](#GameRunner+canvas) : <code>DOMElement</code>
 	* [.Keys](#GameRunner+Keys) : <code>ZICA.Keys</code>
 	
@@ -266,3 +268,49 @@ Returns if the object instance of Entity.
 
 **Kind**: instance property of [<code>Entity</code>](#Entity) 
 
+
+<a name="Vector2d"></a>
+
+## Vector2d
+
+**Kind**: global class  
+
+* [Vector2d](#Vector2d)
+    * [new Vector2d([params])](#new_Vector2d_new)
+    * [.X](#Vector2d+X) : <code>Number</code>
+	* [.X](#Vector2d+Y) : <code>Number</code>
+
+	* [.set(x,y)](#Vector2d+set)
+	* [.clone(x,y)](#Vector2d+clone) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.add(vect2d)](#Vector2d+add) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.addToThis()](#Vector2d+addToThis)
+	* [.multiplyWithVect(vect2d)](#Vector2d+multiplyWithVect) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.multiplyWithScal(scalar: Number)](#Vector2d+multiplyWithScal) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.multiplyThisWithScal(scalar: Number)](#Vector2d+multiplyThisWithScal)
+	* [.getLength()](#Vector2d+getLength) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.setLength(length: Number)](#Vector2d+getLength) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.substract(vect2d)](#Vector2d+substract) ⇒ [<code>Vector2d</code>](#Vector2d)
+	* [.normalize()](#Vector2d+normalize) 
+	* [.equals(vect2d)](#Vector2d+equals) ⇒ <code>Boolean</code>
+	* [.equalsZero()](#Vector2d+equalsZero) ⇒ <code>Boolean</code>
+	* [.getDistanceTo(vect2d)](#Vector2d+getDistanceTo) ⇒  <code>Number</code>
+	
+	
+		
+
+<a name="new_Vector2d_new"></a>
+
+### new Vector2d(x,y)
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [X] | <code>Number</code> | 0.0 |  |
+| [Y] | <code>Number</code> | 0.0 |  |
+
+**Example**  
+```js
+var vec1 = ZICA.Vector2d(0,0);
+var vec2 = ZICA.Vector2d(100,100);
+
+var distance = vec1.getDistanceTo(vec2);
+```
