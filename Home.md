@@ -3,10 +3,171 @@
 
 ## Classes
 
-<dl>
-<dt><a href="#Entity">Entity</a></dt>
-<dt><a href="#Scene">Scene</a></dt>
-</dl>
+* [ZICA](#ZICA)
+	* [GameRunner](#GameRunner)
+	* [Scene](#Scene)
+	* [Entity](#Entity)
+	
+	
+<a name="GameRunner"></a>
+
+## GameRunner
+
+**Kind**: global class  
+
+* [GameRunner](#GameRunner)
+    * [new GameRunner([params])](#new_GameRunner_new)
+    * [.name](#GameRunner+name) : <code>String</code>
+	* [.version](#GameRunner+version) : <code>String</code>
+	* [.description](#GameRunner+description) : <code>String</code>
+	* [.icon](#GameRunner+icon) : <code>String</code>
+	* [.logo](#GameRunner+logo) : <code>String</code>
+	* [.width](#GameRunner+width) : <code>Number</code>
+	* [.height](#GameRunner+height) : <code>Number</code>
+	* [.autoSize](#GameRunner+autoSize) : <code>Boolean</code>
+	* [.autoResize](#GameRunner+autoResize) : <code>Boolean</code>
+	* [.pointerLock](#GameRunner+pointerLock) : <code>Boolean</code>
+	* [.fullScreen](#GameRunner+fullScreen) : <code>Boolean</code>
+	
+	* [.scene](#GameRunner+scene) : [<code>Scene</code>](#Scene)
+	* [.assets](#GameRunner+assets) : <code>Object</code>
+	* [.variables](#GameRunner+variables) : <code>Object</code>
+	* [.scenes](#GameRunner+scenes) : <code>Array</code>
+			
+	* [.entityList](#GameRunner+entityList) : <code>Array</code>
+	* [.state](#GameRunner+state) : <code>Number</code>
+	* [.firstFrame](#GameRunner+firstFrame) : <code>Boolean</code>
+	* [.controls](#GameRunner+controls) : <code>ZICA.GameRunner.Controls</code>
+	* [.canvas](#GameRunner+canvas) : <code>DOMElement</code>
+	* [.Keys](#GameRunner+Keys) : <code>ZICA.Keys</code>
+	
+	
+	* [.startApp()](#GameRunner+startApp)
+	* [.startFromData(data :Object)](#GameRunner+startFromData)
+	* [.startFromFile(fileName :String)](#GameRunner+startFromFile)
+	* [.stop()](#GameRunner+stop)
+	* [.pause(entity)](#GameRunner+addEntity)
+	* [.unpause(entity)](#GameRunner+unpause)
+	* [.isStopped()](#GameRunner+isStopped) ⇒ <code>Boolean</code>
+	* [.isRunning()](#GameRunner+isRunning) ⇒ <code>Boolean</code>
+	* [.isPaused()](#GameRunner+isPaused) ⇒ <code>Boolean</code>
+	
+	* [.cloneEntity(entity)](#GameRunner+cloneEntity) ⇒ [<code>Entity</code>](#Entity)
+	* [.addEntity(entity)](#GameRunner+addEntity)
+	* [.removeEntity(entity)](#GameRunner+removeEntity)
+	* [.getEntity(index)](#GameRunner+getEntity) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntityByName(name)](#GameRunner+getEntityByName) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntityByUID(uid)](#GameRunner+getEntityByUID) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntitiesByName(name)](#GameRunner+getEntitiesByName) ⇒ <code>Array</code>
+	
+	* [.addScene(scene)](#GameRunner+addScene)
+	* [.removeScene(scene)](#GameRunner+removeScene)
+	* [.setActiveScene(scene)](#GameRunner+setActiveScene)
+	* [.getScene(index)](#GameRunner+getScene) ⇒ [<code>Scene</code>](#Scene)
+	* [.getSceneByName(name)](#GameRunner+getSceneByName) ⇒ [<code>Scene</code>](#Scene)
+	* [.resetScene(scene)](#GameRunner+resetScene) ⇒ [<code>Scene</code>](#Scene)
+	* [.switchToScene(scene,[reset: Boolean])](#GameRunner+switchToScene)
+	
+	* [.setVariable(name,value)](#GameRunner+setVariable)
+	* [.getVariable(name)](#GameRunner+getVariable) ⇒ <code>Any Type</code>
+	* [.removeVariable(name)](#GameRunner+removeVariable)⇒ <code>Boolean</code>
+	* [.hasVariable(name)](#GameRunner+hasVariable)⇒ <code>Boolean</code>
+	
+	* [.pointInBox(point: Object, box: Object)](#GameRunner+pointInBox)⇒ <code>Boolean</code>
+	* [.boxInBox(box: Object, box: Object)](#GameRunner+boxInBox)⇒ <code>Boolean</code>
+	
+	* [.fullscreen()](#GameRunner+fullscreen)
+	* [.switchFullscreen()](#GameRunner+switchFullscreen)
+	* [.exitFullscreen()](#GameRunner+exitFullscreen)
+		
+
+<a name="new_GameRunner_new"></a>
+
+### new GameRunner(canvas)
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [canvas] | <code>DOMElement</code> |  |  |
+
+**Example**  
+```js
+var canvas = document.getElementById("myCanvas");
+const Game = new ZICA.GameRunner(canvas);
+
+var scene = new ZICA.Scene();
+var box  = new ZICA.Entity();
+scene.addEntity(box);
+
+Game.addScene(scene);
+Game.setActiveScene(scene);
+Game.startApp();
+```
+
+## Scene
+
+**Kind**: global class  
+
+* [Scene](#Scene)
+    * [new Scene([params])](#new_Scene_new)
+    * [.name](#Scene+name) : <code>String</code>
+    * [.isEntity](#Scene+isScene) : <code>Boolean</code>
+	* [.x](#Scene+x) : <code>Number</code>
+	* [.y](#Scene+y) : <code>Number</code>
+	* [.width](#Scene+width) : <code>Number</code>
+	* [.height](#Scene+height) : <code>Number</code>
+	* [.active](#Scene+active) : <code>Boolean</code>
+	* [.gravity](#Scene+gravity) : <code>Number</code>
+	
+	* [.opacity](#Scene+opacity) : <code>Number</code>
+	* [.drawColor](#Scene+drawColor) : <code>Boolean</code>
+	* [.color](#Scene+drawImage) : <code>Color</code>
+	* [.drawImage](#Scene+drawImage) : <code>Boolean</code>
+	* [.aspectRatio](#Scene+aspectRatio) : <code>Boolean</code>
+	* [.image](#Scene+image) : <code>String</code>
+	
+	* [.drawMap](#Scene+drawMap) : <code>Boolean</code>
+	* [.map](#Scene+map) : <code>String</code>
+	
+	* [.addEntity(entity)](#Scene+addEntity)
+	* [.removeEntity(entity)](#Scene+removeEntity)
+	* [.getEntity(index)](#Scene+getEntity) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntityByName(name)](#Scene+getEntityByName) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntityByUID(uid)](#Scene+getEntityByUID) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntitiesByName(name)](#Scene+getEntitiesByName) ⇒ <code>Array</code>
+	
+	* [.addAnimator(animator)](#Scene+addAnimator)
+	* [.removeAnimator(animator)](#Scene+removeAnimator)
+	* [.getAnimatorOfType(type)](#Scene+getAnimatorOfType)
+	
+	* [.moveCameraAt(object)](#Scene+moveCameraAt)
+	* [.getCameraPostion()](#Scene+getCameraPostion) ⇒ <code>Object</code>
+	
+
+<a name="new_Scene_new"></a>
+### new Scene( )
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+
+**Example**  
+```js
+// Creating a new scene.
+var scene = new ZICA.Scene();
+```
+ 
+<a name="Scene+name"></a>
+
+### scene.name: <code>String</code>
+Defines the name of the Scene.
+
+**Kind**: instance property of [<code>Scene</code>](#Scene) 
+
+<a name="Scene+isScene"></a>
+
+### scene.isScene: <code>Boolean</code>
+Returns if the object instance of Scene.
+
+**Kind**: instance property of [<code>Scene</code>](#Scene) 
 
 <a name="Entity"></a>
 
@@ -104,72 +265,4 @@ Defines the name of the Entity.
 Returns if the object instance of Entity.
 
 **Kind**: instance property of [<code>Entity</code>](#Entity) 
-
-
-## Scene
-
-**Kind**: global class  
-
-* [Scene](#Scene)
-    * [new Scene([params])](#new_Scene_new)
-    * [.name](#Scene+name) : <code>String</code>
-    * [.isEntity](#Scene+isScene) : <code>Boolean</code>
-	* [.x](#Scene+x) : <code>Number</code>
-	* [.y](#Scene+y) : <code>Number</code>
-	* [.width](#Scene+width) : <code>Number</code>
-	* [.height](#Scene+height) : <code>Number</code>
-	* [.active](#Scene+active) : <code>Boolean</code>
-	* [.gravity](#Scene+gravity) : <code>Number</code>
-	
-	* [.opacity](#Scene+opacity) : <code>Number</code>
-	* [.drawColor](#Scene+drawColor) : <code>Boolean</code>
-	* [.color](#Scene+drawImage) : <code>Color</code>
-	* [.drawImage](#Scene+drawImage) : <code>Boolean</code>
-	* [.aspectRatio](#Scene+aspectRatio) : <code>Boolean</code>
-	* [.image](#Scene+image) : <code>String</code>
-	
-	* [.drawMap](#Scene+drawMap) : <code>Boolean</code>
-	* [.map](#Scene+map) : <code>String</code>
-	
-	* [.addEntity(entity)](#Scene+addEntity)
-	* [.removeEntity(entity)](#Scene+removeEntity)
-	* [.getEntity(index)](#Scene+getEntity) ⇒ [<code>Entity</code>](#Entity)
-	* [.getEntityByName(name)](#Scene+getEntityByName) ⇒ [<code>Entity</code>](#Entity)
-	* [.getEntityByUID(uid)](#Scene+getEntityByUID) ⇒ [<code>Entity</code>](#Entity)
-	* [.getEntitiesByName(name)](#Scene+getEntitiesByName) ⇒ <code>Array</code>
-	
-	* [.addAnimator(animator)](#Scene+addAnimator)
-	* [.removeAnimator(animator)](#Scene+removeAnimator)
-	* [.getAnimatorOfType(type)](#Scene+getAnimatorOfType)
-	
-	* [.moveCameraAt(object)](#Scene+moveCameraAt)
-	* [.getCameraPostion()](#Scene+getCameraPostion) ⇒ <code>Object</code>
-	
-
-<a name="new_Scene_new"></a>
-### new Scene( )
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-
-**Example**  
-```js
-// Creating a new scene.
-var scene = new ZICA.Scene();
-```
- 
-<a name="Scene+name"></a>
-
-### scene.name: <code>String</code>
-Defines the name of the Scene.
-
-**Kind**: instance property of [<code>Scene</code>](#Scene) 
-
-<a name="Scene+isScene"></a>
-
-### scene.isScene: <code>Boolean</code>
-Returns if the object instance of Scene.
-
-**Kind**: instance property of [<code>Scene</code>](#Scene) 
-
 
