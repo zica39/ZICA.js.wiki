@@ -80,7 +80,7 @@
 	* [.setAnimation(id)](#Entity+setAnimation)
 
 <a name="new_Entity_new"></a>
-### new Entity( )
+### new Entity()
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@
 **Example**  
 ```js
 // Creating a new entity.
-var entity = new ZICA.Entity( );
+var entity = new ZICA.Entity();
 ```
  
 <a name="Entity+name"></a>
@@ -106,5 +106,70 @@ Returns if the object instance of Entity.
 **Kind**: instance property of [<code>Entity</code>](#Entity) 
 
 
+## Scene
+
+**Kind**: global class  
+
+* [Scene](#Scene)
+    * [new Scene([params])](#new_Scene_new)
+    * [.name](#Scene+name) : <code>String</code>
+    * [.isEntity](#Scene+isScene) : <code>Boolean</code>
+	* [.x](#Scene+x) : <code>Number</code>
+	* [.y](#Scene+y) : <code>Number</code>
+	* [.width](#Scene+width) : <code>Number</code>
+	* [.height](#Scene+height) : <code>Number</code>
+	* [.active](#Scene+active) : <code>Boolean</code>
+	* [.gravity](#Scene+gravity) : <code>Number</code>
+	
+	* [.opacity](#Scene+opacity) : <code>Number</code>
+	* [.drawColor](#Scene+drawColor) : <code>Boolean</code>
+	* [.color](#Scene+drawImage) : <code>Color</code>
+	* [.drawImage](#Scene+drawImage) : <code>Boolean</code>
+	* [.aspectRatio](#Scene+aspectRatio) : <code>Boolean</code>
+	* [.image](#Scene+image) : <code>String</code>
+	
+	* [.drawMap](#Scene+drawMap) : <code>Boolean</code>
+	* [.map](#Scene+map) : <code>String</code>
+	
+	* [.addEntity(entity)](#Scene+addEntity)
+	* [.removeEntity(entity)](#Scene+removeEntity)
+	* [.getEntity(index)](#Scene+getEntity) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntityByName(name)](#Scene+getEntityByName) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntityByUID(uid)](#Scene+getEntityByUID) ⇒ [<code>Entity</code>](#Entity)
+	* [.getEntitiesByName(name)](#Scene+getEntitiesByName) ⇒ <code>Array</code>
+	
+	* [.addAnimator(animator)](#Scene+addAnimator)
+	* [.removeAnimator(animator)](#Scene+removeAnimator)
+	* [.getAnimatorOfType(type)](#Scene+getAnimatorOfType)
+	
+	* [.moveCameraAt(object)](#Scene+moveCameraAt)
+	* [.getCameraPostion()](#Scene+getCameraPostion) ⇒ <code>Object</code>
+	
+
+<a name="new_Scene_new"></a>
+### new Scene( )
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+
+**Example**  
+```js
+// Creating a new scene.
+var scene = new ZICA.Scene();
+```
+ 
+<a name="Scene+name"></a>
+
+### scene.name: <code>String</code>
+Defines the name of the Scene.
+
+**Kind**: instance property of [<code>Scene</code>](#Scene) 
+
+<a name="Scene+isScene"></a>
+
+### scene.isScene: <code>Boolean</code>
+Returns if the object instance of Scene.
+
+**Kind**: instance property of [<code>Scene</code>](#Scene) 
 
 
