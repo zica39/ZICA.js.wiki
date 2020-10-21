@@ -17,7 +17,6 @@
 * [Entity](#Entity)
     * [new Entity([params])](#new_Entity_new)
     * [.name](#Entity+name) : <code>String</code>
-    * [.type](#Entity+type) : <code>String</code>
     * [.isEntity](#Entity+isEntity) : <code>Boolean</code>
 	* [.position](#Entity+position) : <code>String</code>
 	* [.X](#Entity+X) : <code>Number</code>
@@ -62,6 +61,23 @@
 	* [.borderWidth](#Entity+borderWidth) : <code>Number</code>
 	* [.borderStyle](#Entity+borderStyle) : <code>String</code>
 	
+	* [.clone()](#Entity+clone) ⇒ [<code>Entity</code>](#Entity)
+	* [.remove()](#Entity+remove)
+	
+	* [.playAudio()](#Entity+playAudio)
+	* [.pauseAudio()](#Entity+pauseAudio)
+	* [.stopAudio()](#Entity+stopAudio)
+	
+	* [.getCenter()](#Entity+getCenter)  ⇒ <code>Object</code>
+	
+	* [.addAnimator(animator)](#Entity+addAnimator)
+	* [.removeAnimator(animator)](#Entity+removeAnimator)
+	* [.getAnimatorOfType(type)](#Entity+getAnimatorOfType)
+	
+	* [.createAnimation(sy, width, height, frameCount, id)](#Entity+getAnimatorOfType)  ⇒ <code>Object</code>
+	* [.addAnimation(object)](#Entity+addAnimation)
+	* [.removeAnimation(id)](#Entity+removeAnimation)
+	* [.setAnimation(id)](#Entity+setAnimation)
 
 <a name="new_Entity_new"></a>
 ### new Entity( )
@@ -81,3 +97,14 @@ var entity = new ZICA.Entity( );
 Defines the name of the Entity.
 
 **Kind**: instance property of [<code>Entity</code>](#Entity) 
+
+<a name="Entity+isEntity"></a>
+
+### entity.isEntity: <code>Boolean</code>
+Returns if the object instance of Entity.
+
+**Kind**: instance property of [<code>Entity</code>](#Entity) 
+
+
+
+
